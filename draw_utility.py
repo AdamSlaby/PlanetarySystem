@@ -18,4 +18,9 @@ class DrawUtility:
     @staticmethod
     def draw_time() -> float:
         random.seed(int(round(time.time())))
-        return random.expovariate(0.09)
+        return random.randint(10, 30)
+
+    @staticmethod
+    def draw_velocity(average, standard_deviation) -> float:
+        random.seed(int(round(time.time())))
+        return random.normalvariate(average, standard_deviation)

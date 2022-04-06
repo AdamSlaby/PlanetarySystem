@@ -1,5 +1,6 @@
 import matplotlib.patches as patches
-from planetary_system_body import Star, Planet
+import time
+from planetary_system_body import Star, Planet, Comet, PlanetarySystemBody
 from draw_utility import DrawUtility
 
 
@@ -16,6 +17,7 @@ class PlanetarySystem:
         self.bodies.remove(body)
 
     def update_all_pos(self):
+        comet = None
         for i in range(0, len(self.bodies)):
             fx = 0
             fy = 0
@@ -23,6 +25,15 @@ class PlanetarySystem:
                 if i != j:
                     fx, fy = self.bodies[i].calculate_forces(self.bodies[j], fx, fy)
             self.bodies[i].move(fx, fy)
+            if isinstance(self.bodies[i], Comet) and self.bodies[i].is_off_screen():
+                comet = self.bodies[i]
+
+        if comet is not None:
+            self.bodies.remove(comet)
+            travel_time = int(round(time.time())) - comet.create_time
+            travel_time *= PlanetarySystemBody.DT * 100
+            travel_time /= 86400
+            print(f'Kometa {comet.name} przeleciała dostępną przestrzeń w ciągu {travel_time} dni')
 
     @staticmethod
     def create_patch(body):

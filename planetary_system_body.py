@@ -1,4 +1,5 @@
 import math
+import time
 from draw_utility import DrawUtility
 
 
@@ -29,7 +30,7 @@ class PlanetarySystemBody:
         sx = self.velocity[0] * self.DT - 0.5 * ax * self.DT ** 2
         sy = self.velocity[1] * self.DT - 0.5 * ay * self.DT ** 2
         previous_position = (self.position[0] / self.SCALE, self.position[1] / self.SCALE)
-        self.position = ((self.position[0] + sx) % self.SCALE, (self.position[1] + sy) % self.SCALE)
+        self.position = (self.position[0] + sx, self.position[1] + sy)
         self.increase_rotations_number(previous_position)
 
     def calculate_forces(self, body_2, fx, fy):
@@ -41,6 +42,14 @@ class PlanetarySystemBody:
         fx += f * math.cos(angle)
         fy += f * math.sin(angle)
         return fx, fy
+
+    def is_off_screen(self) -> bool:
+        x = self.position[0] / self.SCALE
+        y = self.position[1] / self.SCALE
+        if x < 0 or x > 1 or y < 0 or y > 1:
+            return True
+        else:
+            return False
 
     def increase_rotations_number(self, previous_position):
         if (self.position[0] / self.SCALE) < 0.5 < (self.position[1] / self.SCALE):
@@ -61,11 +70,12 @@ class Planet(PlanetarySystemBody):
 class Comet(PlanetarySystemBody):
     def __init__(self, planetary_system):
         mass = DrawUtility.draw(0, 1)
+        self.create_time = int(round(time.time()))
         radius = DrawUtility.draw(50, 100)
         x, y = DrawUtility.draw_position()
         position = (x, y)
         distance = math.sqrt(x ** 2 + y ** 2)
-        velocity = (DrawUtility.draw(1300000, 1500000), DrawUtility.draw(13000, 15000))
+        velocity = (DrawUtility.draw_velocity(70000, 20000), DrawUtility.draw_velocity(70000, 20000))
         name = 'Kometa' + str(round(mass, 2))
         color = (255, 255, 255, 255)
         super().__init__(planetary_system, name, mass, radius, distance, color, position, velocity)
