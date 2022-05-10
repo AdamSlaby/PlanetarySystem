@@ -11,8 +11,13 @@ class DrawUtility:
     @staticmethod
     def draw_position() -> (float, float):
         random.seed(int(round(time.time())))
-        x = random.random()
-        y = random.random()
+        choice = random.randint(0, 1)
+        if choice == 0:
+            x = random.randint(0, 1)
+            y = random.random()
+        else:
+            x = random.random()
+            y = random.randint(0, 1)
         return x, y
 
     @staticmethod

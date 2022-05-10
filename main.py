@@ -8,7 +8,7 @@ from planetary_system_body import PlanetarySystemBody, Comet
 from draw_utility import DrawUtility
 
 N = 1200  # number of iterations
-FPS = 100  # frames per second
+FPS = 300  # frames per second
 SCALE = 4e11  # width and height of plotting window in meters
 planetary_system = PlanetarySystem()
 planetary_system.add_bodies_to_system()
@@ -60,17 +60,17 @@ def on_close(event):
     anim.event_source.stop()
     current_seconds = int(round(time.time()))
     difference = current_seconds - seconds
-    difference *= PlanetarySystemBody.DT * FPS
-    difference /= 86400
+    # # difference *= PlanetarySystemBody.DT * FPS
+    # # difference /= 86400
     for i in range(1, len(planetary_system.bodies)):
         if planetary_system.bodies[i].rotations_number > 0:
-            average_time = difference / planetary_system.bodies[i].rotations_number
+            average_time = (planetary_system.bodies[i].last_lap_time - seconds) / planetary_system.bodies[i].rotations_number
         else:
             average_time = 0
         if not isinstance(planetary_system.bodies[i], Comet):
-            print(f'PLaneta {planetary_system.bodies[i].name} wykonała {planetary_system.bodies[i].rotations_number} '
-                  f'obrotów wokół gwiazdy w ciągu {difference} dni, a więc wykonuje średnio jeden obrót co '
-                  f'{average_time} dni')
+            print(f'Planeta {planetary_system.bodies[i].name} wykonała {planetary_system.bodies[i].rotations_number} '
+                  f'obrotów wokół gwiazdy w ciągu {difference} sekund, wykonuje średnio jeden obrót co '
+                  f'{average_time} sekund')
 
 
 if __name__ == '__main__':
